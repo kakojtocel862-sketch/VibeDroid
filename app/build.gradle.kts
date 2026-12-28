@@ -15,6 +15,17 @@ fun buildConfigString(propertyName: String): String {
     return "\"$escaped\""
 }
 
+val releaseKeystorePath: String? =
+    System.getenv("VIBEDROID_RELEASE_STORE_FILE")
+        ?: (project.findProperty("vibedroid.releaseStoreFile") as String?)
+val releaseStorePassword: String? =
+    System.getenv("VIBEDROID_RELEASE_STORE_PASSWORD")
+        ?: (project.findProperty("vibedroid.releaseStorePassword") as String?)
+val releaseKeyAlias: String =
+    System.getenv("VIBEDROID_RELEASE_KEY_ALIAS")
+        ?: (project.findProperty("vibedroid.releaseKeyAlias") as String?)
+        ?: "vibedroid"
+
 android {
     namespace = "dev.vibedroid.app"
     compileSdk = 35
@@ -35,15 +46,29 @@ android {
         buildConfigField("String", "GITLAB_CLIENT_ID", buildConfigString("vibedroid.gitlabClientId"))
     }
 
+    signingConfigs {
+        // Stable release key supplied by CI secrets (VIBEDROID_KEYSTORE_BASE64 /
+        // VIBEDROID_KEYSTORE_PASSWORD) or Gradle properties for local builds. Using a
+        // stable key is required so new APKs can be installed over previous versions.
+        if (!releaseKeystorePath.isNullOrBlank() && !releaseStorePassword.isNullOrBlank()) {
+            create("release") {
+                storeFile = file(releaseKeystorePath)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseStorePassword
+                storeType = "PKCS12"
+            }
+        }
+    }
+
     buildTypes {
         debug {
             isMinifyEnabled = false
         }
         release {
             isMinifyEnabled = false
-            // CI builds and distributes an installable APK without requiring repository secrets;
-            // replace with a dedicated release keystore when publishing signed production builds.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

@@ -49,6 +49,25 @@ jobs:
       - name: Fetch native binaries and OpenCode bundle
         run: bash scripts/fetch-binaries.sh
 
+      - name: Configure release signing
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.VIBEDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.VIBEDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::VIBEDROID_KEYSTORE_BASE64 and VIBEDROID_KEYSTORE_PASSWORD secrets are required" >&2
+            exit 1
+          fi
+          KEYSTORE_PATH="$RUNNER_TEMP/vibedroid-release.p12"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          {
+            echo "VIBEDROID_RELEASE_STORE_FILE=$KEYSTORE_PATH"
+            echo "VIBEDROID_RELEASE_STORE_PASSWORD=$KEYSTORE_PASSWORD"
+            echo "VIBEDROID_RELEASE_KEY_ALIAS=vibedroid"
+          } >> "$GITHUB_ENV"
+
       - name: Detect version and architecture
         id: meta
         shell: bash
