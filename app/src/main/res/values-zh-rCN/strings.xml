@@ -421,7 +421,7 @@
     <string name="engine_key_delete_title">删除密钥？</string>
     <string name="engine_key_delete_desc">密钥 %1$s 将从池中删除。</string>
     <string name="engine_key_none_title">还没有 API 密钥</string>
-    <string name="engine_key_none_desc">添加来自 OpenRouter、Google AI Studio、Groq、Cerebras、NVIDIA NIM、Mistral 的免费 API 密钥或连接本地 Ollama。</string>
+    <string name="engine_key_none_desc">内置的 OpenCode 免费模型始终可用。添加来自 OpenRouter、Google AI Studio、Groq、Cerebras、NVIDIA NIM、Mistral 的免费 API 密钥或连接本地 Ollama 以获得更多模型。</string>
     <string name="engine_key_saved">密钥已保存</string>
     <string name="engine_key_deleted">密钥已移除</string>
     <string name="engine_key_show">显示密钥</string>
@@ -460,6 +460,7 @@
     <string name="provider_groq_desc">Groq LPU 上的快速推理。</string>
     <string name="provider_cerebras_desc">Cerebras 推理云</string>
     <string name="provider_mistral_desc">Mistral AI La Plateforme</string>
+    <string name="provider_opencode_desc">通过 OpenCode Zen 提供的内置免费模型——无需 API 密钥。</string>
     <string name="provider_ollama_desc">本地 Ollama，地址 http://127.0.0.1:11434/v1（无需密钥）。</string>
     <string name="provider_custom_name">自定义 OpenAI 兼容</string>
     <string name="provider_custom_desc">任何具有您自己的基本 URL 的 OpenAI 兼容端点。</string>

@@ -384,7 +384,7 @@
     <string name="engine_key_status_unknown">Status: nicht geprüft</string>
     <string name="engine_key_delete_title">Schlüssel löschen?</string>
     <string name="engine_key_none_title">Noch keine API-Schlüssel</string>
-    <string name="engine_key_none_desc">Fügen Sie einen kostenlosen API-Schlüssel von OpenRouter, Google AI Studio, Groq, Cerebras, NVIDIA NIM, Mistral hinzu oder verbinden Sie ein lokales Ollama.</string>
+    <string name="engine_key_none_desc">Die integrierten kostenlosen OpenCode-Modelle sind immer verfügbar. Fügen Sie einen kostenlosen API-Schlüssel von OpenRouter, Google AI Studio, Groq, Cerebras, NVIDIA NIM, Mistral hinzu oder verbinden Sie ein lokales Ollama für mehr Auswahl.</string>
     <string name="engine_key_saved">Schlüssel gespeichert</string>
     <string name="engine_key_deleted">Schlüssel entfernt</string>
     <string name="engine_key_show">Schlüssel anzeigen</string>
@@ -418,6 +418,7 @@
     <string name="provider_groq_desc">Schnelle Inferenz auf Groq-LPUs.</string>
     <string name="provider_cerebras_desc">Cerebras-Inferenz-Cloud</string>
     <string name="provider_mistral_desc">Mistral AI – La Plateforme.</string>
+    <string name="provider_opencode_desc">Integrierte kostenlose Modelle über OpenCode Zen – kein API-Schlüssel erforderlich.</string>
     <string name="provider_ollama_desc">Lokales Ollama unter http://127.0.0.1:11434/v1 (kein Schlüssel erforderlich).</string>
     <string name="provider_custom_name">Benutzerdefiniert OpenAI-kompatibel</string>
     <string name="provider_custom_desc">Jeder OpenAI-kompatible Endpunkt mit Ihrer eigenen Basis-URL.</string>

@@ -70,6 +70,23 @@ class OpenCodeConfigManager @Inject constructor(
     // Model exposure
     // -----------------------------------------------------------------------
 
+    /**
+     * Enabled user keys plus the built-in OpenCode free-tier pool entry when the
+     * user has not configured an OpenCode key of their own.
+     */
+    private fun effectivePool(providers: List<ProviderKey>): List<ProviderKey> {
+        val enabled = providers.filter { it.enabled }.sortedBy { it.priority }
+        if (enabled.any { it.providerId == ProviderCatalog.OPENCODE_PROVIDER_ID }) return enabled
+        val builtIn = ProviderKey(
+            id = BUILTIN_OPENCODE_ID,
+            providerId = ProviderCatalog.OPENCODE_PROVIDER_ID,
+            apiKey = ProviderCatalog.OPENCODE_PUBLIC_KEY,
+            priority = 1000,
+            enabled = true,
+        )
+        return enabled + builtIn
+    }
+
     /** Models the router exposes to OpenCode and the UI. "auto" is always first. */
     fun exposedModels(providers: List<ProviderKey>): List<RouterModel> {
         val result = ArrayList<RouterModel>()
@@ -82,19 +99,19 @@ class OpenCodeConfigManager @Inject constructor(
                 providerName = "VibeDroid Router",
             )
         )
-        val enabled = providers.filter { it.enabled }.sortedBy { it.priority }
-        for (key in enabled) {
+        for (key in effectivePool(providers)) {
             val def = ProviderCatalog.byId(key.providerId)
             val label = key.label.ifBlank { def.displayName }
             for (routed in ProviderCatalog.routedModels(key)) {
                 val id = "vibedroid/$routed"
                 if (result.any { it.id == id }) continue
                 val modelPart = routed.removePrefix("${key.providerId}/")
+                val modelName = def.defaultModelNames[modelPart] ?: modelPart
                 result.add(
                     RouterModel(
                         id = id,
                         routeModelId = routed,
-                        displayName = "$label · $modelPart",
+                        displayName = "$label · $modelName",
                         providerId = key.providerId,
                         providerName = def.displayName,
                     )
@@ -109,7 +126,7 @@ class OpenCodeConfigManager @Inject constructor(
     // -----------------------------------------------------------------------
 
     fun buildRouterConfig(providers: List<ProviderKey>): JsonObject {
-        val enabled = providers.filter { it.enabled }.sortedBy { it.priority }
+        val enabled = effectivePool(providers)
         return buildJsonObject {
             put("version", 1)
             put("port", AppPreferences.ROUTER_PORT)
@@ -123,7 +140,14 @@ class OpenCodeConfigManager @Inject constructor(
                             put("providerId", key.providerId)
                             put("name", key.label.ifBlank { def.displayName })
                             put("baseUrl", ProviderCatalog.effectiveBaseUrl(key))
-                            put("apiKey", key.apiKey)
+                            put(
+                                "apiKey",
+                                if (key.providerId == ProviderCatalog.OPENCODE_PROVIDER_ID && key.apiKey.isBlank()) {
+                                    ProviderCatalog.OPENCODE_PUBLIC_KEY
+                                } else {
+                                    key.apiKey
+                                },
+                            )
                             put("priority", index + 1)
                             put("local", def.local)
                             put("models", buildJsonArray {
@@ -473,6 +497,7 @@ class OpenCodeConfigManager @Inject constructor(
     }
 
     companion object {
+        const val BUILTIN_OPENCODE_ID = "builtin-opencode-free"
         const val DEFAULT_AGENTS_MD = "# VibeDroid global rules\n\nBe concise, verify changes and keep the project portable.\n"
     }
 }

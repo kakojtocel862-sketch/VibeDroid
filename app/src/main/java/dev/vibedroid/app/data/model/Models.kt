@@ -37,6 +37,7 @@ data class ProviderDef(
     val docsUrl: String,
     val requiresKey: Boolean,
     val defaultModels: List<String>,
+    val defaultModelNames: Map<String, String> = emptyMap(),
     val local: Boolean = false,
 )
 

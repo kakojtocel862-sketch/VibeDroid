@@ -426,7 +426,7 @@ fun AgentScreen(viewModel: AgentViewModel = hiltViewModel()) {
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    if (state.providers.none { it.enabled }) {
+                    if (state.models.size <= 1) {
                         Spacer(Modifier.height(6.dp))
                         Text(
                             text = stringResource(R.string.error_no_provider_keys),

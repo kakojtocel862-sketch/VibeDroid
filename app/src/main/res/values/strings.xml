@@ -441,7 +441,7 @@
     <string name="engine_key_delete_title">Delete key?</string>
     <string name="engine_key_delete_desc">The key %1$s will be removed from the pool.</string>
     <string name="engine_key_none_title">No API keys yet</string>
-    <string name="engine_key_none_desc">Add a free API key from OpenRouter, Google AI Studio, Groq, Cerebras, NVIDIA NIM, Mistral or connect a local Ollama.</string>
+    <string name="engine_key_none_desc">Built-in OpenCode free models are always available. Add a free API key from OpenRouter, Google AI Studio, Groq, Cerebras, NVIDIA NIM, Mistral or connect a local Ollama for more.</string>
     <string name="engine_key_saved">Key saved</string>
     <string name="engine_key_deleted">Key removed</string>
     <string name="engine_key_show">Show key</string>
@@ -482,6 +482,7 @@
     <string name="provider_groq_desc">Fast inference on Groq LPUs.</string>
     <string name="provider_cerebras_desc">Cerebras inference cloud.</string>
     <string name="provider_mistral_desc">Mistral AI La Plateforme.</string>
+    <string name="provider_opencode_desc">Built-in free models through OpenCode Zen — no API key needed.</string>
     <string name="provider_ollama_desc">Local Ollama at http://127.0.0.1:11434/v1 (no key needed).</string>
     <string name="provider_custom_name">Custom OpenAI-compatible</string>
     <string name="provider_custom_desc">Any OpenAI-compatible endpoint with your own base URL.</string>

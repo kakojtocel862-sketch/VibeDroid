@@ -441,7 +441,7 @@
     <string name="engine_key_delete_title">Удалить ключ?</string>
     <string name="engine_key_delete_desc">Ключ %1$s будет удалён из пула.</string>
     <string name="engine_key_none_title">API-ключей пока нет</string>
-    <string name="engine_key_none_desc">Добавь бесплатный API-ключ OpenRouter, Google AI Studio, Groq, Cerebras, NVIDIA NIM, Mistral или подключи локальную Ollama.</string>
+    <string name="engine_key_none_desc">Встроенные бесплатные модели OpenCode доступны всегда. Добавь бесплатный API-ключ OpenRouter, Google AI Studio, Groq, Cerebras, NVIDIA NIM, Mistral или подключи локальную Ollama для большего выбора.</string>
     <string name="engine_key_saved">Ключ сохранён</string>
     <string name="engine_key_deleted">Ключ удалён</string>
     <string name="engine_key_show">Показать ключ</string>
@@ -482,6 +482,7 @@
     <string name="provider_groq_desc">Быстрый инференс на Groq LPU.</string>
     <string name="provider_cerebras_desc">Облако инференса Cerebras.</string>
     <string name="provider_mistral_desc">Mistral AI La Plateforme.</string>
+    <string name="provider_opencode_desc">Встроенные бесплатные модели OpenCode Zen — API-ключ не нужен.</string>
     <string name="provider_ollama_desc">Локальная Ollama по адресу http://127.0.0.1:11434/v1 (ключ не нужен).</string>
     <string name="provider_custom_name">Свой OpenAI-совместимый</string>
     <string name="provider_custom_desc">Любой OpenAI-совместимый эндпоинт со своим базовым URL.</string>

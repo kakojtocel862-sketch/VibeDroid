@@ -421,7 +421,7 @@
     <string name="engine_key_delete_title">Excluir chave?</string>
     <string name="engine_key_delete_desc">A chave %1$s será removida do pool.</string>
     <string name="engine_key_none_title">Ainda não há chaves de API</string>
-    <string name="engine_key_none_desc">Adicione uma chave de API gratuita do OpenRouter, Google AI Studio, Groq, Cerebras, NVIDIA NIM, Mistral ou conecte um Ollama local.</string>
+    <string name="engine_key_none_desc">Os modelos gratuitos integrados do OpenCode estão sempre disponíveis. Adicione uma chave de API gratuita do OpenRouter, Google AI Studio, Groq, Cerebras, NVIDIA NIM, Mistral ou conecte um Ollama local para ter mais opções.</string>
     <string name="engine_key_saved">Chave salva</string>
     <string name="engine_key_deleted">Chave removida</string>
     <string name="engine_key_show">Mostrar chave</string>
@@ -460,6 +460,7 @@
     <string name="provider_groq_desc">Inferência rápida em LPUs Groq.</string>
     <string name="provider_cerebras_desc">Nuvem de inferência Cerebras.</string>
     <string name="provider_mistral_desc">Mistral AI La Plateforme.</string>
+    <string name="provider_opencode_desc">Modelos gratuitos integrados do OpenCode Zen — nenhuma chave de API necessária.</string>
     <string name="provider_ollama_desc">Ollama local em http://127.0.0.1:11434/v1 (nenhuma chave necessária).</string>
     <string name="provider_custom_name">Compatível com OpenAI personalizado</string>
     <string name="provider_custom_desc">Qualquer endpoint compatível com OpenAI com seu próprio URL base.</string>

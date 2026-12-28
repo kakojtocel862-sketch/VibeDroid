@@ -14,10 +14,10 @@ OpenAI-совместимых провайдеров, работающие вн�
 - **Store & Extensions** — каталог плагинов, навыков и MCP-серверов (встроенный `index.json`
   или свой URL), установка в один тап, включение/выключение, редактор `SKILL.md` и
   генератор `plugin.json` + `index.js`.
-- **Engine & Providers** — переключение языка интерфейса (7 локалей), пул API-ключей с
-  проверкой и приоритетами (OpenRouter, Gemini, NVIDIA NIM, Groq, Cerebras, Mistral, Ollama,
-  custom), Alpine-терминал, редакторы `opencode.json`, `router.json` и `AGENTS.md`,
-  статус процессов и управление движком.
+- **Engine & Providers** — переключение языка интерфейса (7 локалей), встроенные бесплатные
+  модели OpenCode (OpenCode Zen, без API-ключа), пул API-ключей с проверкой и приоритетами
+  (OpenRouter, Gemini, NVIDIA NIM, Groq, Cerebras, Mistral, Ollama, custom), Alpine-терминал,
+  редакторы `opencode.json`, `router.json` и `AGENTS.md`, статус процессов и управление движком.
 
 ## Стек
 

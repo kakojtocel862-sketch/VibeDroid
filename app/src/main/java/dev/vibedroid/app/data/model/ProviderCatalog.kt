@@ -7,7 +7,49 @@ import dev.vibedroid.app.R
  * model defaults. Users can override the base URL and model list per key.
  */
 object ProviderCatalog {
+    const val OPENCODE_PROVIDER_ID = "opencode"
+    const val OPENCODE_PUBLIC_KEY = "public"
+
+    /**
+     * Active free models bundled with OpenCode 1.19.x (OpenCode Zen gateway).
+     * OpenCode enables models from its built-in provider whose input cost is zero
+     * and authenticates anonymous free-tier requests with the "public" key.
+     */
+    val openCodeFreeModels: List<String> = listOf(
+        "big-pickle",
+        "mimo-v2.6-flash-free",
+        "deepseek-v4.1-flash-free",
+        "iceman-free",
+        "nemotron-3.5-super-vl-free",
+        "nemotron-3.5-lightning-free",
+        "hy4-flash-free",
+        "muse-ember-1.1-free",
+        "flint-v1.1-free",
+    )
+
+    private val openCodeFreeModelNames: Map<String, String> = mapOf(
+        "big-pickle" to "Big Pickle",
+        "mimo-v2.6-flash-free" to "MiMo V2.6 Flash Free",
+        "deepseek-v4.1-flash-free" to "DeepSeek V4.1 Flash 1214 Free",
+        "iceman-free" to "Iceman Free",
+        "nemotron-3.5-super-vl-free" to "Nemotron 3.5 Super VL Free",
+        "nemotron-3.5-lightning-free" to "Nemotron 3.5 Lightning Free",
+        "hy4-flash-free" to "Hy4.1 Flash Free",
+        "muse-ember-1.1-free" to "Muse Ember 1.1 Free",
+        "flint-v1.1-free" to "Flint 1.1 Free",
+    )
+
     val providers: List<ProviderDef> = listOf(
+        ProviderDef(
+            id = OPENCODE_PROVIDER_ID,
+            displayName = "OpenCode",
+            descriptionRes = R.string.provider_opencode_desc,
+            baseUrl = "https://opencode.ai/inference/openai/v1",
+            docsUrl = "https://opencode.ai/",
+            requiresKey = false,
+            defaultModels = openCodeFreeModels,
+            defaultModelNames = openCodeFreeModelNames,
+        ),
         ProviderDef(
             id = "openrouter",
             displayName = "OpenRouter",

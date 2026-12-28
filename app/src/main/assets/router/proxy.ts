@@ -156,8 +156,20 @@ function upstreamHeaders(entry: PoolEntry, stream: boolean): Record<string, stri
   return headers;
 }
 
+function upstreamModelName(entry: PoolEntry, model: string): string {
+  const prefix = `${entry.providerId}/`;
+  if (entry.providerId !== "custom" && model.startsWith(prefix)) {
+    return model.slice(prefix.length);
+  }
+  return model;
+}
+
 function preparePayload(original: Record<string, unknown>, entry: PoolEntry, model: string): Record<string, unknown> {
-  const payload: Record<string, unknown> = { ...original, model, stream: original.stream === true };
+  const payload: Record<string, unknown> = {
+    ...original,
+    model: upstreamModelName(entry, model),
+    stream: original.stream === true,
+  };
   if (entry.providerId === "gemini") {
     // Gemini's OpenAI compatibility layer rejects some optional OpenAI fields.
     delete payload.stream_options;
