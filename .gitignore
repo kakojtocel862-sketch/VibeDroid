@@ -15,5 +15,7 @@ app/build/
 # Downloaded native binaries (run scripts/fetch-binaries.sh)
 app/src/main/jniLibs/arm64-v8a/*.so
 app/src/main/jniLibs/arm64-v8a/*.so.*
+# Small native exec wrapper is committed so CI does not need the NDK.
+!app/src/main/jniLibs/arm64-v8a/libvibedroid-exec.so
 app/src/main/assets/opencode/*
 !app/src/main/assets/opencode/README.md

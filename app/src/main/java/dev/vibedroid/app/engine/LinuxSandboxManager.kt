@@ -66,26 +66,32 @@ class LinuxSandboxManager @Inject constructor(
 
     fun areNativeLibsReady(): Boolean = missingNativeLibs().isEmpty()
 
-    /** Returns a directory containing executable libproot.so, loader, talloc, shmem and bun. */
+    /**
+     * Returns the directory containing executable libproot.so, loader, talloc, shmem and bun.
+     *
+     * Native libraries must be executed from nativeLibraryDir: on Android 10+ apps
+     * targeting API 29+ cannot execute files from the writable app home directory
+     * (W^X), even after chmod. libproot.so is patched at build time to depend on
+     * libtalloc.so (instead of libtalloc.so.2), so nativeLibraryDir alone is enough
+     * and no symlink needs to be created in the read-only native library directory.
+     */
     fun resolveNativeRuntimeDir(): File {
         val native = nativeLibraryDir
-        val proot = File(native, "libproot.so")
-        if (proot.exists() && (proot.canExecute() || proot.setExecutable(true, false))) {
-            val tallocLink = File(native, "libtalloc.so.2")
-            if (!tallocLink.exists()) {
-                runCatching { Os.symlink("libtalloc.so", tallocLink.absolutePath) }
-            }
-            if (tallocLink.exists()) {
-                // Also make sure the loader and helper libs are executable in place.
-                var execOk = true
-                for (name in REQUIRED_NATIVE_LIBS) {
-                    val f = File(native, name)
-                    if (f.exists() && !(f.canExecute() || f.setExecutable(true, false))) execOk = false
+        val allPresent = REQUIRED_NATIVE_LIBS.all { File(native, it).isFile }
+        if (allPresent) {
+            for (name in REQUIRED_NATIVE_LIBS) {
+                val file = File(native, name)
+                if (!file.canExecute()) {
+                    runCatching { file.setExecutable(true, false) }
                 }
-                if (execOk) return native
             }
+            return native
         }
-        // Fallback: copy extracted libs into app-private storage where chmod and symlinks always work.
+        // On Android 10+ the app home directory is not executable; keep returning
+        // nativeLibraryDir so callers fail with a clear missing-library error rather
+        // than copying binaries to a location the kernel will refuse to execute.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) return native
+        // Fallback for API 28 where executing from app-private storage is still allowed.
         val target = runtimeDir
         target.mkdirs()
         for (name in REQUIRED_NATIVE_LIBS) {
@@ -97,13 +103,11 @@ class LinuxSandboxManager @Inject constructor(
             }
             ArchiveExtractor.applyMode(dst, 0b111_101_101)
         }
-        val tallocLink = File(target, "libtalloc.so.2")
-        if (!tallocLink.exists() || !tallocLink.exists()) {
-            runCatching { Os.symlink("libtalloc.so", tallocLink.absolutePath) }
-                .onFailure { runCatching { java.nio.file.Files.createSymbolicLink(tallocLink.toPath(), java.nio.file.Paths.get("libtalloc.so")) } }
-        }
         return target
     }
+
+    /** Native exec wrapper packaged in jniLibs (needed for W^X-safe PATH wrappers). */
+    val execWrapperFile: File get() = File(nativeLibraryDir, "libvibedroid-exec.so")
 
     // -----------------------------------------------------------------------
     // Rootfs installation
@@ -427,6 +431,7 @@ class LinuxSandboxManager @Inject constructor(
             "libproot-loader.so",
             "libtalloc.so",
             "libandroid-shmem.so",
+            "libvibedroid-exec.so",
         )
         private const val FALLBACK_ALPINE_URL =
             "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/alpine-minirootfs-3.25.1-aarch64.tar.gz"

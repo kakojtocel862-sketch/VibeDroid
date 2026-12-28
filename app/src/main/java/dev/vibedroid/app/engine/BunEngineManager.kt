@@ -2,6 +2,7 @@ package dev.vibedroid.app.engine
 
 import android.content.Context
 import android.content.res.AssetManager
+import android.system.Os
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.vibedroid.app.BuildConfig
 import dev.vibedroid.app.data.prefs.AppPreferences
@@ -9,6 +10,7 @@ import dev.vibedroid.app.util.ArchiveExtractor
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import java.nio.file.Files
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -151,28 +153,6 @@ class BunEngineManager @Inject constructor(
 
     private fun writeSandboxWrappers() {
         ensureDir(binDir)
-        val runtime = sandbox.resolveNativeRuntimeDir()
-        val sandboxExec = """
-            #!/system/bin/sh
-            # VibeDroid PRoot wrapper: forwards a command into the Alpine sandbox.
-            pwd_sb="/root"
-            case "${'$'}PWD" in
-              "${'$'}VIBE_FILES_DIR") pwd_sb="/app-data" ;;
-              "${'$'}VIBE_FILES_DIR"/*) pwd_sb="/app-data${'$'}{PWD#${'$'}VIBE_FILES_DIR}" ;;
-              "${'$'}VIBE_CACHE_DIR") pwd_sb="/tmp" ;;
-              "${'$'}VIBE_CACHE_DIR"/*) pwd_sb="/tmp" ;;
-              /storage/emulated/0) pwd_sb="/sdcard" ;;
-              /storage/emulated/0/*) pwd_sb="/sdcard${'$'}{PWD#/storage/emulated/0}" ;;
-            esac
-            exec "${'$'}VIBE_PROOT_BIN" --link2symlink -0 -r "${'$'}VIBE_PROOT_ROOTFS" \
-              -b /dev -b /proc -b /sys \
-              -b "${'$'}VIBE_CACHE_DIR:/tmp" \
-              -b "${'$'}VIBE_FILES_DIR:/app-data" \
-              -b /storage/emulated/0:/sdcard \
-              -w "${'$'}pwd_sb" \
-              /usr/bin/env -i HOME=/root PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin TERM=xterm-256color "${'$'}@"
-        """.trimIndent() + "\n"
-        writeExecutable(File(binDir, "sandbox-exec.sh"), sandboxExec)
 
         val askpass = """
             #!/bin/sh
@@ -184,30 +164,42 @@ class BunEngineManager @Inject constructor(
         """.trimIndent() + "\n"
         writeExecutable(File(binDir, "git-askpass.sh"), askpass)
 
-        val wrappers = mapOf(
-            "sh" to "/bin/sh",
-            "bash" to "/bin/bash",
-            "ash" to "/bin/ash",
-            "git" to "/usr/bin/git",
-            "python" to "/usr/bin/python3",
-            "python3" to "/usr/bin/python3",
-            "pip" to "/usr/bin/pip3",
-            "pip3" to "/usr/bin/pip3",
-            "node" to "/usr/bin/node",
-            "npm" to "/usr/bin/npm",
-            "npx" to "/usr/bin/npx",
-            "uv" to "/usr/bin/uv",
-            "uvx" to "/usr/bin/uvx",
-            "curl" to "/usr/bin/curl",
-            "wget" to "/usr/bin/wget",
-            "apk" to "/sbin/apk",
-        )
-        for ((name, program) in wrappers) {
-            val script = "#!/system/bin/sh\nexec \"\$VIBE_FILES_DIR/bin/sandbox-exec.sh\" $program \"\$@\"\n"
-            writeExecutable(File(binDir, name), script)
+        // Android 10+ (targetSdk 29+) refuses execve() of scripts in the writable app
+        // home directory (W^X). Instead, create symlinks to the native exec wrapper that
+        // is packaged in nativeLibraryDir (read-only /data/app, executable). The kernel
+        // follows the symlink to the executable inode in /data/app, so this works while
+        // argv[0] still carries the command name used for dispatch.
+        val wrapper = sandbox.execWrapperFile
+        if (!wrapper.isFile) {
+            throw IOException("Missing native exec wrapper: ${wrapper.absolutePath}")
         }
-        // Keep the runtime directory referenced so lint does not flag it as unused.
-        if (!runtime.exists()) Unit
+        if (!wrapper.canExecute()) {
+            runCatching { wrapper.setExecutable(true, false) }
+        }
+        val wrappers = listOf(
+            "sh", "bash", "ash",
+            "git",
+            "python", "python3", "pip", "pip3",
+            "node", "npm", "npx",
+            "uv", "uvx",
+            "curl", "wget", "apk",
+        )
+        for (name in wrappers) {
+            val link = File(binDir, name)
+            if (link.exists() || Files.isSymbolicLink(link.toPath())) {
+                link.delete()
+            }
+            runCatching { Os.symlink(wrapper.absolutePath, link.absolutePath) }
+                .onFailure {
+                    runCatching { Files.createSymbolicLink(link.toPath(), wrapper.toPath()) }
+                        .getOrElse { error ->
+                            throw IOException("Cannot create sandbox wrapper link $name", error)
+                        }
+                }
+        }
+        // Remove legacy script wrapper from earlier builds.
+        val legacy = File(binDir, "sandbox-exec.sh")
+        if (legacy.exists() && !Files.isSymbolicLink(legacy.toPath())) legacy.delete()
     }
 
     private fun writeExecutable(file: File, content: String) {
