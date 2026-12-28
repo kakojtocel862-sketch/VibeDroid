@@ -1,0 +1,19 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+app/build/
+*.keystore
+*.jks
+
+# Downloaded native binaries (run scripts/fetch-binaries.sh)
+app/src/main/jniLibs/arm64-v8a/*.so
+app/src/main/jniLibs/arm64-v8a/*.so.*
+app/src/main/assets/opencode/*
+!app/src/main/assets/opencode/README.md

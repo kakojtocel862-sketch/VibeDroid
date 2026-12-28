@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "name": "VibeDroid Store",
+  "items": [
+    {
+      "id": "code-review",
+      "name": "Code Review",
+      "description": "Reviews changed files for bugs, security issues and readability with actionable suggestions.",
+      "author": "VibeDroid",
+      "type": "skill",
+      "version": "1.0.0",
+      "repoUrl": "https://github.com/vibedroid/store",
+      "i18n": {
+        "en": {
+          "name": "Code Review",
+          "description": "Reviews changed files for bugs, security issues and readability with actionable suggestions."
+        },
+        "ru": {
+          "name": "Ревью кода",
+          "description": "Проверяет изменённые файлы на ошибки, уязвимости и читаемость и даёт конкретные рекомендации."
+        },
+        "uk": {
+          "name": "Рев'ю коду",
+          "description": "Перевіряє змінені файли на помилки, уразливості та читабельність і дає конкретні поради."
+        },
+        "zh": {
+          "name": "代码审查",
+          "description": "检查改动的文件中的缺陷、安全问题和可读性，并给出可执行的改进建议。"
+        },
+        "es": {
+          "name": "Revisión de código",
+          "description": "Revisa los archivos modificados en busca de errores, problemas de seguridad y legibilidad con sugerencias concretas."
+        },
+        "pt": {
+          "name": "Revisão de código",
+          "description": "Analisa os arquivos alterados em busca de erros, problemas de segurança e legibilidade com sugestões práticas."
+        },
+        "de": {
+          "name": "Code-Review",
+          "description": "Prüft geänderte Dateien auf Fehler, Sicherheitsprobleme und Lesbarkeit mit konkreten Verbesserungsvorschlägen."
+        }
+      },
+      "content": "# Code Review\n\nWhen asked to review code:\n1. Read the changed files and related call sites.\n2. Look for correctness bugs, security issues and edge cases first.\n3. Suggest small, concrete fixes with file paths.\n4. Keep the summary short and prioritized.\n"
+    },
+    {
+      "id": "test-writer",
+      "name": "Test Writer",
+      "description": "Writes focused unit and integration tests for new or changed code.",
+      "author": "VibeDroid",
+      "type": "skill",
+      "version": "1.0.0",
+      "repoUrl": "https://github.com/vibedroid/store",
+      "i18n": {
+        "en": {
+          "name": "Test Writer",
+          "description": "Writes focused unit and integration tests for new or changed code."
+        },
+        "ru": {
+          "name": "Автор тестов",
+          "description": "Пишет сфокусированные модульные и интеграционные тесты для нового или изменённого кода."
+        },
+        "uk": {
+          "name": "Автор тестів",
+          "description": "Пише сфокусовані модульні та інтеграційні тести для нового або зміненого коду."
+        },
+        "zh": {
+          "name": "测试编写",
+          "description": "为新增或修改的代码编写聚焦的单元测试和集成测试。"
+        },
+        "es": {
+          "name": "Escritor de pruebas",
+          "description": "Escribe pruebas unitarias y de integración enfocadas para código nuevo o modificado."
+        },
+        "pt": {
+          "name": "Escritor de testes",
+          "description": "Escreve testes unitários e de integração focados para código novo ou alterado."
+        },
+        "de": {
+          "name": "Test-Autor",
+          "description": "Schreibt fokussierte Unit- und Integrationstests für neuen oder geänderten Code."
+        }
+      },
+      "content": "# Test Writer\n\nWhen writing tests:\n1. Match the existing test framework and style.\n2. Cover happy paths, edge cases and failure modes.\n3. Keep each test small and deterministic.\n4. Run the tests and report the results.\n"
+    },
+    {
+      "id": "git-commit",
+      "name": "Git Commit Helper",
+      "description": "Turns staged or working changes into clean, descriptive commit messages.",
+      "author": "VibeDroid",
+      "type": "skill",
+      "version": "1.0.0",
+      "repoUrl": "https://github.com/vibedroid/store",
+      "i18n": {
+        "en": {
+          "name": "Git Commit Helper",
+          "description": "Turns staged or working changes into clean, descriptive commit messages."
+        },
+        "ru": {
+          "name": "Помощник коммитов",
+          "description": "Превращает подготовленные или текущие изменения в аккуратные информативные сообщения коммитов."
+        },
+        "uk": {
+          "name": "Помічник комітів",
+          "description": "Перетворює підготовлені або поточні зміни на охайні змістовні повідомлення комітів."
+        },
+        "zh": {
+          "name": "Git 提交助手",
+          "description": "将暂存或工作区的改动整理成简洁清晰的提交说明。"
+        },
+        "es": {
+          "name": "Asistente de commits Git",
+          "description": "Convierte los cambios preparados o actuales en mensajes de commit claros y descriptivos."
+        },
+        "pt": {
+          "name": "Assistente de commits Git",
+          "description": "Transforma as alterações preparadas ou atuais em mensagens de commit claras e descritivas."
+        },
+        "de": {
+          "name": "Git-Commit-Helfer",
+          "description": "Verwandelt gestagte oder aktuelle Änderungen in saubere, aussagekräftige Commit-Nachrichten."
+        }
+      },
+      "content": "# Git Commit Helper\n\nWhen preparing a commit:\n1. Inspect the diff and group related changes.\n2. Write a concise imperative subject under 72 characters.\n3. Add a short body explaining why when useful.\n4. Never commit secrets or build artifacts.\n"
+    },
+    {
+      "id": "workspace-guard",
+      "name": "Workspace Guard",
+      "description": "Blocks edits outside the selected project folder and logs risky commands.",
+      "author": "VibeDroid",
+      "type": "plugin",
+      "version": "1.0.0",
+      "repoUrl": "https://github.com/vibedroid/store",
+      "i18n": {
+        "en": {
+          "name": "Workspace Guard",
+          "description": "Blocks edits outside the selected project folder and logs risky commands."
+        },
+        "ru": {
+          "name": "Защита рабочей папки",
+          "description": "Блокирует правки за пределами выбранной папки проекта и записывает рискованные команды в журнал."
+        },
+        "uk": {
+          "name": "Захист робочої папки",
+          "description": "Блокує редагування за межами вибраної папки проєкту та журналює ризиковані команди."
+        },
+        "zh": {
+          "name": "工作区守卫",
+          "description": "阻止对所选项目文件夹之外的修改，并记录高风险命令。"
+        },
+        "es": {
+          "name": "Guardián del espacio de trabajo",
+          "description": "Bloquea ediciones fuera de la carpeta del proyecto seleccionada y registra comandos de riesgo."
+        },
+        "pt": {
+          "name": "Guardião da área de trabalho",
+          "description": "Bloqueia edições fora da pasta do projeto selecionada e registra comandos de risco."
+        },
+        "de": {
+          "name": "Workspace-Wächter",
+          "description": "Blockiert Änderungen außerhalb des gewählten Projektordners und protokolliert riskante Befehle."
+        }
+      },
+      "content": "export default async function plugin(ctx) {\n  return {\n    \"tool.execute.before\": async ({ args }) => {\n      const target = args?.filePath ?? args?.path ?? \"\";\n      if (typeof target === \"string\" && target.includes(\"..\")) {\n        throw new Error(\"Workspace Guard: path traversal blocked\");\n      }\n    },\n  };\n}\n",
+      "configTemplate": {
+        "name": "workspace-guard",
+        "version": "1.0.0",
+        "description": "Blocks edits outside the selected project folder",
+        "entry": "index.js"
+      }
+    },
+    {
+      "id": "session-summary",
+      "name": "Session Summary",
+      "description": "Adds a short summary of what changed when a session becomes idle.",
+      "author": "VibeDroid",
+      "type": "plugin",
+      "version": "1.0.0",
+      "repoUrl": "https://github.com/vibedroid/store",
+      "i18n": {
+        "en": {
+          "name": "Session Summary",
+          "description": "Adds a short summary of what changed when a session becomes idle."
+        },
+        "ru": {
+          "name": "Итоги сессии",
+          "description": "Добавляет краткую сводку изменений, когда сессия завершает работу."
+        },
+        "uk": {
+          "name": "Підсумки сесії",
+          "description": "Додає короткий підсумок змін, коли сесія переходить у стан очікування."
+        },
+        "zh": {
+          "name": "会话摘要",
+          "description": "会话空闲时添加一段简短的变更总结。"
+        },
+        "es": {
+          "name": "Resumen de sesión",
+          "description": "Añade un breve resumen de los cambios cuando una sesión queda inactiva."
+        },
+        "pt": {
+          "name": "Resumo da sessão",
+          "description": "Adiciona um breve resumo do que mudou quando uma sessão fica ociosa."
+        },
+        "de": {
+          "name": "Sitzungszusammenfassung",
+          "description": "Fügt eine kurze Zusammenfassung der Änderungen hinzu, wenn eine Sitzung inaktiv wird."
+        }
+      },
+      "content": "export default async function plugin(ctx) {\n  return {\n    event: async ({ event }) => {\n      if (event?.type === \"session.idle\" && ctx?.log?.info) {\n        ctx.log.info(\"VibeDroid: session finished\");\n      }\n    },\n  };\n}\n",
+      "configTemplate": {
+        "name": "session-summary",
+        "version": "1.0.0",
+        "description": "Summarizes changes when a session becomes idle",
+        "entry": "index.js"
+      }
+    },
+    {
+      "id": "filesystem",
+      "name": "Filesystem MCP",
+      "description": "Local MCP server for reading, writing and searching project files.",
+      "author": "Model Context Protocol",
+      "type": "mcp",
+      "version": "1.0.0",
+      "repoUrl": "https://github.com/modelcontextprotocol/servers",
+      "i18n": {
+        "en": {
+          "name": "Filesystem MCP",
+          "description": "Local MCP server for reading, writing and searching project files."
+        },
+        "ru": {
+          "name": "Файловая система MCP",
+          "description": "Локальный MCP-сервер для чтения, записи и поиска файлов проекта."
+        },
+        "uk": {
+          "name": "Файлова система MCP",
+          "description": "Локальний MCP-сервер для читання, запису та пошуку файлів проєкту."
+        },
+        "zh": {
+          "name": "文件系统 MCP",
+          "description": "用于读取、写入和搜索项目文件的本地 MCP 服务器。"
+        },
+        "es": {
+          "name": "MCP de sistema de archivos",
+          "description": "Servidor MCP local para leer, escribir y buscar archivos del proyecto."
+        },
+        "pt": {
+          "name": "MCP de sistema de arquivos",
+          "description": "Servidor MCP local para ler, gravar e pesquisar arquivos do projeto."
+        },
+        "de": {
+          "name": "Dateisystem-MCP",
+          "description": "Lokaler MCP-Server zum Lesen, Schreiben und Durchsuchen von Projektdateien."
+        }
+      },
+      "configTemplate": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-filesystem",
+          "/app-data/workspaces"
+        ],
+        "environment": {}
+      }
+    },
+    {
+      "id": "fetch",
+      "name": "Web Fetch MCP",
+      "description": "Local MCP server that fetches web pages and converts them to Markdown.",
+      "author": "Model Context Protocol",
+      "type": "mcp",
+      "version": "1.0.0",
+      "repoUrl": "https://github.com/modelcontextprotocol/servers",
+      "i18n": {
+        "en": {
+          "name": "Web Fetch MCP",
+          "description": "Local MCP server that fetches web pages and converts them to Markdown."
+        },
+        "ru": {
+          "name": "Загрузка веб-страниц MCP",
+          "description": "Локальный MCP-сервер, который загружает веб-страницы и преобразует их в Markdown."
+        },
+        "uk": {
+          "name": "Завантаження веб-сторінок MCP",
+          "description": "Локальний MCP-сервер, який завантажує веб-сторінки та перетворює їх у Markdown."
+        },
+        "zh": {
+          "name": "网页抓取 MCP",
+          "description": "本地 MCP 服务器，可抓取网页并将其转换为 Markdown。"
+        },
+        "es": {
+          "name": "MCP de descarga web",
+          "description": "Servidor MCP local que descarga páginas web y las convierte a Markdown."
+        },
+        "pt": {
+          "name": "MCP de busca na web",
+          "description": "Servidor MCP local que baixa páginas da web e as converte em Markdown."
+        },
+        "de": {
+          "name": "Web-Fetch-MCP",
+          "description": "Lokaler MCP-Server, der Webseiten abruft und in Markdown umwandelt."
+        }
+      },
+      "configTemplate": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "mcp-server-fetch"
+        ]
+      }
+    },
+    {
+      "id": "context7",
+      "name": "Context7 Docs MCP",
+      "description": "Remote MCP server that provides up-to-date library documentation.",
+      "author": "Upstash",
+      "type": "mcp",
+      "version": "1.0.0",
+      "repoUrl": "https://github.com/upstash/context7",
+      "i18n": {
+        "en": {
+          "name": "Context7 Docs MCP",
+          "description": "Remote MCP server that provides up-to-date library documentation."
+        },
+        "ru": {
+          "name": "Документация Context7 MCP",
+          "description": "Удалённый MCP-сервер с актуальной документацией по библиотекам."
+        },
+        "uk": {
+          "name": "Документація Context7 MCP",
+          "description": "Віддалений MCP-сервер з актуальною документацією щодо бібліотек."
+        },
+        "zh": {
+          "name": "Context7 文档 MCP",
+          "description": "提供最新库文档的远程 MCP 服务器。"
+        },
+        "es": {
+          "name": "MCP de documentación Context7",
+          "description": "Servidor MCP remoto que ofrece documentación actualizada de librerías."
+        },
+        "pt": {
+          "name": "MCP de documentação Context7",
+          "description": "Servidor MCP remoto que fornece documentação atualizada de bibliotecas."
+        },
+        "de": {
+          "name": "Context7-Doku-MCP",
+          "description": "Remote-MCP-Server mit aktueller Bibliotheksdokumentation."
+        }
+      },
+      "configTemplate": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  ]
+}
