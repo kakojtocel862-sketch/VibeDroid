@@ -53,7 +53,7 @@ class OnboardingViewModel @Inject constructor(
         holder.logs,
         combine(rootfsError, packagesError, ::Errors),
     ) { install, status, logs, errors ->
-        val rootfsReady = sandbox.isRootfsInstalled()
+        val rootfsReady = sandbox.isRootfsInstalled() || install.rootfsReady
         val packagesReady = sandbox.isBasePackagesInstalled()
         OnboardingUiState(
             nativeReady = status.nativeReady,
@@ -62,7 +62,7 @@ class OnboardingViewModel @Inject constructor(
             packagesInstalled = packagesReady,
             engine = status,
             install = install.copy(
-                rootfsReady = rootfsReady || install.rootfsReady,
+                rootfsReady = rootfsReady,
                 packagesReady = packagesReady || install.packagesReady,
             ),
             logs = logs,

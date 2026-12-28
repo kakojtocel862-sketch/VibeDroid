@@ -16,6 +16,7 @@ import okhttp3.Request
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import java.nio.file.Files
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -44,7 +45,20 @@ class LinuxSandboxManager @Inject constructor(
     val runtimeDir: File get() = File(context.filesDir, "proot-runtime")
     private val baseMarker: File get() = File(context.filesDir, ".base-packages-installed")
 
-    fun isRootfsInstalled(): Boolean = File(rootfsDir, "bin/sh").exists()
+    fun isRootfsInstalled(): Boolean = hasRootfsLayout(rootfsDir)
+
+    /**
+     * The Alpine minirootfs stores /bin/sh as an absolute symlink to /bin/busybox.
+     * On the host filesystem that link is dangling (there is no /bin/busybox), so
+     * File.exists() would always return false after extraction. Validate the real
+     * busybox binary and accept the sh symlink via a non-following link check.
+     */
+    private fun hasRootfsLayout(root: File): Boolean {
+        val busybox = File(root, "bin/busybox")
+        if (!busybox.isFile || busybox.length() == 0L) return false
+        val sh = File(root, "bin/sh")
+        return sh.exists() || Files.isSymbolicLink(sh.toPath())
+    }
 
     fun isBasePackagesInstalled(): Boolean = baseMarker.exists() && isRootfsInstalled()
 
@@ -139,10 +153,17 @@ class LinuxSandboxManager @Inject constructor(
                 )
             }
             configureRootfs(staging)
+            if (!hasRootfsLayout(staging)) {
+                throw IOException("Alpine rootfs is incomplete: /bin/busybox or /bin/sh is missing")
+            }
             if (rootfsDir.exists()) rootfsDir.deleteRecursively()
             if (!staging.renameTo(rootfsDir)) {
                 staging.copyRecursively(rootfsDir, overwrite = true)
                 staging.deleteRecursively()
+            }
+            if (!isRootfsInstalled()) {
+                rootfsDir.deleteRecursively()
+                throw IOException("Alpine rootfs validation failed after installation")
             }
             baseMarker.delete()
             archive.delete()
