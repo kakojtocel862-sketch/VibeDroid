@@ -393,8 +393,7 @@ class AgentViewModel @Inject constructor(
     }
 
     fun useInternalWorkspace() {
-        val dir = prefs.defaultWorkingDir()
-        setWorkspacePath(dir.absolutePath)
+        setWorkspacePath(prefs.defaultWorkingDir())
     }
 
     fun openModelSheet() {

@@ -201,6 +201,7 @@ class VibeStoreRepository @Inject constructor(
                 }
                 ExtensionType.MCP -> config.removeMcp(item.id)
             }
+            Unit
         }
     }
 
@@ -214,6 +215,7 @@ class VibeStoreRepository @Inject constructor(
                 }
                 ExtensionType.MCP -> config.setMcpEnabled(item.id, enabled)
             }
+            Unit
         }
     }
 

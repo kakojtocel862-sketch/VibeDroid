@@ -38,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.vibedroid.app.MainViewModel
 import dev.vibedroid.app.R
 import dev.vibedroid.app.ui.screens.AgentScreen
 import dev.vibedroid.app.ui.screens.EngineScreen
